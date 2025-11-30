@@ -1,18 +1,10 @@
 name: CI
 
-on:
-  push:
-    branches:
-      - master
-  pull_request:
-    # types: [opened, synchronize, reopened, ready_for_review]
-    branches:
-      - '**'
-
+on: push
 jobs:
   codeQuality:
     name: Check code quality (lint and format)
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
@@ -33,7 +25,7 @@ jobs:
 
   build:
     name: Build
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
@@ -51,7 +43,7 @@ jobs:
 
   test:
     name: Test on node ${{ matrix.node }} and ${{ matrix.os }}
-    runs-on: ${{ matrix.os }}
+    runs-on: puzl-ubuntu-latest
     strategy:
       matrix:
         node: ['20.x', '18.x']
@@ -88,7 +80,7 @@ jobs:
 
   testTypescript:
     name: Test typescript
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
